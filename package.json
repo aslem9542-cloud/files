@@ -1,0 +1,14 @@
+{
+  "name": "security-movement-log-root",
+  "version": "1.2.0",
+  "private": true,
+  "description": "سجل حركات الأمن - المشروع الجذر (بناء واختبار)",
+  "scripts": {
+    "build": "node tools/build.js",
+    "check": "node tools/check-syntax.js src/js/*.js tools/*.js tests/*.js && node tools/build.js",
+    "test": "node tools/build.js && node --test --test-force-exit --test-timeout=60000 \"tests/*.test.js\""
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1"
+  }
+}

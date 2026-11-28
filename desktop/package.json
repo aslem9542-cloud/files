@@ -1,0 +1,53 @@
+{
+  "name": "security-movement-log",
+  "version": "1.2.0",
+  "description": "سجل حركات الأمن",
+  "author": "Security Log",
+  "main": "main.js",
+  "scripts": {
+    "prebuild": "node -e \"require('fs').cpSync('../www','www',{recursive:true})\"",
+    "start": "npm run prebuild && electron .",
+    "build": "npm run prebuild && electron-builder --win nsis --x64",
+    "build:dir": "npm run prebuild && electron-builder --win --dir --x64"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.security.movementlog",
+    "productName": "SecurityLog",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "icon.png",
+      "icon.ico",
+      "www/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "سجل حركات الأمن",
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "artifactName": "SecurityLog-Setup-${version}.exe"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "appId": "com.security.movementlog",
+  "appName": "سجل حركات الأمن",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
