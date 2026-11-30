@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">سجل حركات الأمن</string>
+    <string name="title_activity_main">سجل حركات الأمن</string>
+    <string name="package_name">com.security.movementlog</string>
+    <string name="custom_url_scheme">com.security.movementlog</string>
+</resources>

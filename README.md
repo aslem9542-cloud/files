@@ -24,11 +24,14 @@
 - أندرويد (Chrome): القائمة ⋮ ← «تثبيت التطبيق».
 - آيفون (Safari): مشاركة ← «إضافة إلى الشاشة الرئيسية».
 
-**ب) ملف APK لأندرويد:**
-1. ارفع هذا المجلد إلى مستودع GitHub (فرع `main`).
-2. من تبويب Actions شغّل `build-installers`.
-3. نزّل `SecurityLog-android-apk` (ملف `app-debug.apk`) وثبّته على الهاتف (فعّل «تثبيت من مصادر غير معروفة»).
-بديل محلي: Android Studio + JDK 17 ثم داخل `android`: `npm install && npm run setup && npm run apk`.
+**ب) ملف APK لأندرويد (مشروع جاهز داخل `android/`):**
+المشروع الأصلي (Capacitor) مولَّد وجاهز، بأيقونة وشاشة بداية ومفتاح توقيع (`android/keystore/`). ابنِ الـAPK بإحدى الطرق:
+1. **أسهل طريقة بلا تثبيت شيء: GitHub Actions.** ارفع المجلد إلى مستودع خاص، وشغّل `build-installers` من تبويب Actions، ونزّل `SecurityLog-android-apk`. (اختياري لتوقيع ثابت: أضف السرّين `ANDROID_KEYSTORE_BASE64` = ناتج `base64 -w0 android/keystore/sms-release.jks`، و`ANDROID_KEYSTORE_PASSWORD` من `android/keystore/KEEP-PRIVATE.txt`.)
+2. **على جهازك:** ثبّت Node.js 18+ وJDK 17 وAndroid SDK (يأتي مع Android Studio، منصة 34 وbuild-tools 34) واضبط `ANDROID_HOME`، ثم شغّل `android/build-apk.sh` (لينكس/ماك) أو `android\build-apk.bat` (ويندوز). يظهر الملف في `android/SecurityLog-<الإصدار>.apk`.
+3. **Android Studio:** افتح مجلد `android/android` واختر Build ← Build APK(s).
+
+لتثبيته على الهاتف: انقل الملف إليه وافتحه وفعّل «تثبيت من مصادر غير معروفة» عند الطلب.
+**احتفظ بمجلد `android/keystore/` في مكان آمن:** كل تحديث لازم يُوقَّع بالمفتاح نفسه وإلا يلزم حذف التطبيق (وتضيع بياناته المحلية) قبل تثبيت التحديث. ولا ترفعه إلى مستودع عام.
 
 > ملف iOS (IPA) يحتاج جهاز Mac وحساب Apple Developer؛ استخدم PWA على الآيفون.
 

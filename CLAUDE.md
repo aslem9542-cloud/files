@@ -11,7 +11,7 @@
 ## البنية
 - `src/js/*.js` تُدمج بالترتيب الرقمي في سكربت واحد (نطاق عام مشترك): core، entry، log، reports، setup، forms-traffic، roles-accounts، profile، dashboard-admin، render، auth-init.
 - **لا تعدّل `www/index.html` ولا `desktop/www` ولا `android/www` ولا `dist/`** (مولّدة؛ الـ hook يمنع ذلك). عدّل `src/` ثم `npm run build`.
-- `desktop/` Electron + NSIS، `android/` Capacitor، وكلاهما ينسخ `../www`.
+- `desktop/` Electron + NSIS، `android/` Capacitor (مشروع أندرويد الأصلي في `android/android/` مُدرَج في git؛ `npm run sync` داخل `android/` ينسخ `../www` إليه). مجلد `android/keystore/` سرّي ولا يُرفع.
 
 ## هيكل البيانات `D` (يُحفظ في `localStorage['sms_mv']`)
 `sectors[] sites[{id,name,sec}] people[] points[] ev[] pass[] forms[] accounts[] prof{} cfg{} audit[] nid`

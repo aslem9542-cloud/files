@@ -4,6 +4,16 @@ desktop/dist/
 desktop/www/
 desktop/node_modules/
 android/www/
-android/android/
 android/node_modules/
 *.log
+android/keystore/
+android/android/keystore.properties
+android/android/.gradle/
+android/android/build/
+android/android/app/build/
+android/android/local.properties
+android/android/app/src/main/assets/public/
+android/android/app/src/main/assets/capacitor.config.json
+android/android/app/src/main/assets/capacitor.plugins.json
+android/android/capacitor-cordova-android-plugins/build/
+android/*.apk

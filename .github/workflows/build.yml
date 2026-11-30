@@ -19,21 +19,32 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: node tools/build.js
-      - uses: actions/setup-node@v4
-        with: { node-version: 20 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
-      - name: Create Android project and build APK
+      - uses: android-actions/setup-android@v3
+      - name: Build web bundle
+        run: node tools/build.js
+      - name: Restore signing key (optional secrets)
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            mkdir -p android/keystore
+            echo "$KS_B64" | base64 -d > android/keystore/sms-release.jks
+            printf 'storeFile=../keystore/sms-release.jks\nstorePassword=%s\nkeyAlias=sms\nkeyPassword=%s\n' "$KS_PASS" "$KS_PASS" > android/android/keystore.properties
+          else
+            echo "No signing secrets: APK will be signed with the debug key."
+          fi
+      - name: Build APK
         working-directory: android
         run: |
           npm install
-          npm run setup
-          cd android && ./gradlew assembleDebug
+          npm run apk
       - uses: actions/upload-artifact@v4
         with:
           name: SecurityLog-android-apk
-          path: android/android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/android/app/build/outputs/apk/release/*.apk
   windows-installer:
     needs: test
     runs-on: windows-latest

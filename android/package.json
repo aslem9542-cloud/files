@@ -4,9 +4,14 @@
   "private": true,
   "scripts": {
     "prepare-web": "node -e \"require('fs').cpSync('../www','www',{recursive:true})\"",
-    "setup": "npm run prepare-web && npx cap add android && npx cap sync android",
-    "apk": "npm run prepare-web && npx cap sync android && cd android && ./gradlew assembleDebug"
+    "sync": "npm run prepare-web && npx cap sync android",
+    "apk": "npm run sync && node -e \"process.chdir('android');require('child_process').execSync(process.platform==='win32'?'gradlew.bat assembleRelease':'./gradlew assembleRelease',{stdio:'inherit'})\""
   },
-  "dependencies": { "@capacitor/android": "6.1.2", "@capacitor/core": "6.1.2" },
-  "devDependencies": { "@capacitor/cli": "6.1.2" }
+  "dependencies": {
+    "@capacitor/android": "6.1.2",
+    "@capacitor/core": "6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.1.2"
+  }
 }
